@@ -107,7 +107,7 @@ get_header();
                                 <p class="author-box__name"><strong><a href="<?php echo esc_url($author_url); ?>" rel="author"><?php echo esc_html(theme_t('Yan Tokaruk')); ?></a></strong> <span class="mono"><?php echo esc_html(theme_t('WordPress developer · Lutsk')); ?></span></p>
                                 <p class="author-box__bio"><?php echo esc_html(theme_t('Building WordPress sites since 2020. I write about speed, WooCommerce and integrations.')); ?></p>
                                 <p class="author-box__links">
-                                    <a class="link-ul link-ul--line" href="<?php echo esc_url(theme_get_page_url('process')); ?>"><?php echo esc_html(theme_t('Process')); ?> <span class="arrow"><?php echo theme_icon('arrow-right', 14); ?></span></a>
+                                    <a class="link-ul link-ul--line" href="<?php echo esc_url(trailingslashit(function_exists('pll_home_url') ? pll_home_url() : home_url('/')) . '#process'); ?>"><?php echo esc_html(theme_t('Process')); ?> <span class="arrow"><?php echo theme_icon('arrow-right', 14); ?></span></a>
                                     <a class="link-ul link-ul--line" href="<?php echo esc_url(theme_get_page_url('contact')); ?>"><?php echo esc_html(theme_t('Contact')); ?> <span class="arrow"><?php echo theme_icon('arrow-right', 14); ?></span></a>
                                 </p>
                             </div>
