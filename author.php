@@ -38,7 +38,7 @@ $profiles = array_values(array_filter(theme_get_socials(), function ($social) {
                         <p class="author-hero__role mono"><?php echo esc_html(theme_t('WordPress developer · Lutsk')); ?></p>
                         <p class="author-hero__bio"><?php echo esc_html(theme_t('Web developer from Lutsk. Since 2020 I build WordPress and WooCommerce sites and online stores, speed them up and connect Telegram bots and integrations. I work directly with the client, with no agencies or account managers.')); ?></p>
                         <p class="author-hero__links">
-                            <a class="link-ul link-ul--line" href="<?php echo esc_url(theme_get_page_url('process')); ?>"><?php echo esc_html(theme_t('Process')); ?> <span class="arrow"><?php echo theme_icon('arrow-right', 14); ?></span></a>
+                            <a class="link-ul link-ul--line" href="<?php echo esc_url(trailingslashit(function_exists('pll_home_url') ? pll_home_url() : home_url('/')) . '#process'); ?>"><?php echo esc_html(theme_t('Process')); ?> <span class="arrow"><?php echo theme_icon('arrow-right', 14); ?></span></a>
                             <a class="link-ul link-ul--line" href="<?php echo esc_url(theme_get_page_url('contact')); ?>"><?php echo esc_html(theme_t('Contact')); ?> <span class="arrow"><?php echo theme_icon('arrow-right', 14); ?></span></a>
                             <a class="link-ul link-ul--line" href="<?php echo esc_url($contacts['telegram_url']); ?>" target="_blank" rel="noopener noreferrer">Telegram <span class="arrow"><?php echo theme_icon('arrow-up-right', 14); ?></span></a>
                             <?php foreach ($profiles as $profile) : ?>
