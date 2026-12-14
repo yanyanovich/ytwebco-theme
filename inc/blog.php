@@ -257,6 +257,46 @@ function theme_prepare_article_content($html)
 }
 
 /**
+ * Cover word, caption and price of a service card, read from that page's service hero block:
+ * first tag ("API_"), card label, first quote row when it is a price. Pages without the hero
+ * (the services hub) get the logo word and a link label instead of a price.
+ *
+ * @return array{word: string, caption: string, price: string}
+ */
+function theme_get_service_card($service_id)
+{
+    $card = array('word' => 'yt/_', 'caption' => theme_t('Service'), 'price' => theme_t('All services and rates'));
+
+    foreach (parse_blocks((string)get_post_field('post_content', $service_id)) as $block) {
+        if ($block['blockName'] !== 'acf/other-blocks-service-hero') {
+            continue;
+        }
+        $data = (array)($block['attrs']['data'] ?? array());
+
+        $tags = preg_split('/\R/u', trim((string)($data['b_other_service_hero_tags'] ?? '')));
+        if ($tags[0] !== '') {
+            $card['word'] = trim($tags[0]) . '_';
+        }
+
+        $label = trim((string)($data['b_other_service_hero_card_label'] ?? ''));
+        if ($label !== '') {
+            $card['caption'] = $label;
+        }
+
+        $card['price'] = '';
+
+        // Same rule as the Service schema: a currency and a number, no "[$150]" placeholders
+        $price = trim((string)($data['b_other_service_hero_rows_0_value'] ?? ''));
+        if (strpos($price, '[') === false && preg_match('/(\$|грн|uah|usd)/iu', $price) && preg_match('/\d/', $price)) {
+            $card['price'] = $price;
+        }
+        break;
+    }
+
+    return $card;
+}
+
+/**
  * Related block: the service page from "related_service" plus 2 posts (same category first, then the latest).
  * Without a service, 3 posts.
  *
