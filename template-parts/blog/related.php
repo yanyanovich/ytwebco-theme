@@ -27,9 +27,10 @@ $is_ua = strpos($locale, 'uk') === 0;
         <div class="blog-grid blog-grid--related">
             <?php if ($service_id) :
                 $desc = (string)get_post_meta($service_id, '_yoast_wpseo_metadesc', true);
+                $card = theme_get_service_card($service_id);
                 ?>
                 <article class="post-card post-card--service">
-                    <?php get_template_part('template-parts/blog/cover', null, array('word' => '90+_', 'caption' => theme_t('Service'))); ?>
+                    <?php get_template_part('template-parts/blog/cover', null, array('word' => $card['word'], 'caption' => $card['caption'])); ?>
                     <div class="post-card__body">
                         <div class="post-card__text">
                             <div class="post-card__tags"><span class="post-card__cat mono"><?php echo esc_html(theme_t('Service')); ?></span></div>
@@ -37,7 +38,7 @@ $is_ua = strpos($locale, 'uk') === 0;
                             <?php if ($desc) : ?><p class="post-card__lead"><?php echo esc_html($desc); ?></p><?php endif; ?>
                         </div>
                         <div class="post-card__foot">
-                            <p class="post-card__meta mono"><?php echo esc_html(theme_t('from $20/hour')); ?></p>
+                            <p class="post-card__meta mono"><?php echo esc_html($card['price']); ?></p>
                             <span class="icon-btn post-card__arrow" aria-hidden="true"><?php echo theme_icon('arrow-up-right'); ?></span>
                         </div>
                     </div>
