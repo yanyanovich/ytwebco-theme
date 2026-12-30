@@ -88,7 +88,8 @@ get_header();
                                 </ol>
                             </nav>
                             <div class="toc-cta" data-sticky-hide>
-                                <p class="toc-cta__title"><?php echo esc_html(theme_t('Site is slow and you can’t see why?')); ?></p>
+                                <?php $aside_title = function_exists('get_field') ? trim((string)get_field('aside_cta_title', $post_id)) : ''; ?>
+                                <p class="toc-cta__title"><?php echo esc_html($aside_title !== '' ? $aside_title : theme_t('Site is slow and you can’t see why?')); ?></p>
                                 <a class="link-ul link-ul--line toc-cta__link" href="<?php echo esc_url(theme_get_page_url('bryf')); ?>" data-cta="post-aside-brief">
                                     <?php echo esc_html(theme_t('Fill in the brief')); ?> <span class="arrow"><?php echo theme_icon('arrow-right', 14); ?></span>
                                 </a>

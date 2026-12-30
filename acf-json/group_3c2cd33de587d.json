@@ -198,6 +198,27 @@
             "placeholder": "99 / 100 PageSpeed",
             "prepend": "",
             "append": ""
+        },
+        {
+            "key": "field_6a1b2c3d4e5f6",
+            "label": "Sidebar banner title",
+            "name": "aside_cta_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Optional. Replaces the default sidebar banner title (“Site is slow and you can’t see why?”) on this article.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "100",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "Landing page or website? I’ll help you choose",
+            "prepend": "",
+            "append": ""
         }
     ],
     "location": [
@@ -219,5 +240,5 @@
     "description": "",
     "show_in_rest": 0,
     "display_title": "",
-    "modified": 1794334256
+    "modified": 1798105575
 }
